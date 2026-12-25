@@ -21,5 +21,6 @@ Erstelle eine eigenständige deutschsprachige Oberfläche für Handy, Tablet und
 - Halte Tokens ausschließlich im Arbeitsspeicher, binde sie an den eingegebenen Server und folge mit ihnen keiner fremden Weiterleitung. Prüfe das mit zwei verschiedenen Zieladressen. Vermeide produktive Zugangsdaten auf einer geteilten Domain.
 - Eine statische Seite benötigt bei fremder Origin die CORS-Freigabe des Servers. Erkläre das in der Verbindungsansicht. Ein Geheimnis gehört weder in einen Link noch in eine Fehlermeldung.
 - Prüfe bei 320 bis 1440 Pixeln, dass Beschriftungen, Werte und Bedienelemente lesbar bleiben. Spiele die Kernabläufe in Chromium, Firefox und WebKit durch. Unterscheide dabei lokale Testdaten von produktiven Diensten.
+- Probiere die fertige Datei mit der TestData-Datenquelle einer isolierten Grafana-Installation und einem echten Viewer-Konto aus. Prüfe Zeitreihe, Statistik, Rundanzeige und Tabelle. Blende anschließend die ältere Suche aus und belege, dass der zweite Weg über die Dashboard-API v1 dieselben Ansichten laden kann.
 
 Die [Bedienung und die aktuellen Grenzen](README.md) und die [ausführbaren Prüfungen](test.cjs) gehören zur Abnahme.

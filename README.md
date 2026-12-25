@@ -35,4 +35,12 @@ Der Viewer bildet gängige Grafana-Funktionen ab. Spezielle Plugin-Oberflächen,
 
 `node test.cjs` benötigt Node.js ab 22, Playwright und Google Chrome. Für die anderen Browser verwende `BROWSER=firefox` oder `BROWSER=webkit`. Der Test verwendet lokale HTTP-Server, synthetische Grafana-Antworten und einen absichtlich ungültigen Test-Token. Eine produktive Installation ist kein Teil des Tests.
 
+Eine zweite Prüfung startet einen lokalen Grafana-Server aus einem frisch entpackten [Grafana-Archiv](https://grafana.com/grafana/download?edition=oss). Sie benötigt zusätzlich die Firefox- und WebKit-Browser von Playwright. Im Projektordner auf macOS oder Linux ausführen.
+
+```sh
+GRAFANA_HOME=/pfad/zum/entpackten/grafana node test-grafana.cjs
+```
+
+Der Test erzeugt eine getrennte Datenbank, ein Viewer-Konto mit kurzlebigem Token und ein Dashboard mit künstlichen Messwerten. Er lauscht nur auf der lokalen Adresse, beendet den Testserver und entfernt seine Daten. Mit `SHOTS=/pfad/zu/bildern` schreibt er zusätzlich Bilder und das Prüfergebnis. Die [Architektur und die Grenzen der beiden Prüfungen](docs/ARCHITEKTUR.md) beschreiben den Ablauf.
+
 Bei Änderungen am Skript muss dessen SHA-256-Wert im Meta-Tag für die Content Security Policy ebenfalls aktualisiert werden.
