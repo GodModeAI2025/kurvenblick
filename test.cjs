@@ -1,11 +1,17 @@
-// npm install --no-save playwright. Der Test spricht nur mit der lokalen Attrappe.
+// npm ci --ignore-scripts. Der Test spricht nur mit der lokalen Attrappe.
 const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
 const {chromium,firefox,webkit}=require('playwright');
 const {readFileSync}=require('node:fs');
 const {createServer}=require('node:http');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 const local=path.join(__dirname,'index.html');
+const html=readFileSync(local,'utf8').replace(/\r\n?/g,'\n');
+const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+assert.equal(scripts.length,1);
+const digest=createHash('sha256').update(scripts[0][1]).digest('base64');
+assert.equal(html.match(/script-src ([^;]+)/)?.[1],"'sha256-"+digest+"'","Skript und Inhaltsrichtlinie stimmen nicht überein.");
 const secret='nur-ein-test-token';
 const calls=[];
 const frames=[{schema:{fields:[{name:'Zeit',type:'time'},{name:'Tor A',type:'number'}]},data:{values:[[100000,120000,140000],[1,3,7]]}}];
@@ -18,7 +24,7 @@ const serve=fn=>new Promise(resolve=>{
   const srv=createServer(fn);srv.listen(0,'127.0.0.1',()=>resolve({srv,url:'http://127.0.0.1:'+srv.address().port}));
 });
 (async()=>{
-  const {srv:home,url}=await serve((q,r)=>r.writeHead(200,{'Content-Type':'text/html;charset=utf-8'}).end(readFileSync(local)));
+  const {srv:home,url}=await serve((q,r)=>r.writeHead(200,{'Content-Type':'text/html;charset=utf-8'}).end(html));
   const {srv:api,url:origin}=await serve(async(q,r)=>{
     r.setHeader('Access-Control-Allow-Origin','*');
     r.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization');

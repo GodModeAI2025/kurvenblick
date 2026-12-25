@@ -14,6 +14,8 @@ Die eingegebene Basisadresse bestimmt, an welchen Server die App den Leseschlüs
 
 ## Nachweise
 
+Playwright 1.66.1 ist ausschließlich für die Tests vorgesehen. Die genaue Fassung und die Prüfsummen stehen in `package-lock.json`. Die HTML-Datei braucht keinen Bauschritt. Deshalb vergleicht der Browsertest den SHA-256-Wert des eingebetteten Skripts vor dem Start mit der Inhaltsrichtlinie der Seite.
+
 - `test.cjs` steuert die fertige Datei und eine Website mit nachgestellten Gegenstellen. Das deckt kleine Displays, Fehlerfälle, Adresswechsel, Zeitfilter, CSV, Favoriten, Listen, Alarme und Dateiimport ab.
 - `test-grafana.cjs` startet ein kurzlebiges lokales Grafana. Die Testeinrichtung erzeugt die Daten. Kurvenblick erhält ausschließlich den Token eines Viewer-Kontos. Nur die HTML-Datei liefert der Test direkt unter derselben Origin aus. Beim zweiten Durchgang bekommt die klassische Suche eine 404-Antwort. Die übrigen Antworten stammen jeweils vom laufenden Grafana.
 - Am 25. Dezember 2026 liefen beide Wege mit Grafana OSS 13.4.1 in Chrome, Firefox und WebKit. Jede der vier Ansichten erhielt 450 erzeugte Werte. Geprüft wurden Zeitreihe, Statistik, Rundanzeige und Tabelle mit der eingebauten [TestData-Datenquelle](https://grafana.com/docs/grafana/latest/datasources/testdata/).

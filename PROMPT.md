@@ -23,4 +23,6 @@ Erstelle eine eigenständige deutschsprachige Oberfläche für Handy, Tablet und
 - Prüfe bei 320 bis 1440 Pixeln, dass Beschriftungen, Werte und Bedienelemente lesbar bleiben. Spiele die Kernabläufe in Chromium, Firefox und WebKit durch. Unterscheide dabei lokale Testdaten von produktiven Diensten.
 - Probiere die fertige Datei mit der TestData-Datenquelle einer isolierten Grafana-Installation und einem echten Viewer-Konto aus. Prüfe Zeitreihe, Statistik, Rundanzeige und Tabelle. Blende anschließend die ältere Suche aus und belege, dass der zweite Weg über die Dashboard-API v1 dieselben Ansichten laden kann.
 
+- Halte auch die Fassung der Testwerkzeuge im Lockfile fest. Vergleiche den SHA-256-Wert des eingebetteten Skripts vor dem Browserstart mit der Inhaltsrichtlinie. Prüfe an einer geänderten Kopie, dass eine Abweichung die Abnahme stoppt.
+
 Die [Bedienung und die aktuellen Grenzen](README.md) und die [ausführbaren Prüfungen](test.cjs) gehören zur Abnahme.

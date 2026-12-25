@@ -1,0 +1,11 @@
+{
+  "name": "kurvenblick",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node test.cjs",
+    "test:grafana": "node test-grafana.cjs"
+  },
+  "devDependencies": { "playwright": "1.66.1" }
+}
